@@ -1,0 +1,31 @@
+name: Validate skills and dist packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint skills, wording rules, manifests, and MCP tool parity
+        run: node tests/lint_skills.mjs
+
+      - name: Test watchlist diff script
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify deterministic dist builds
+        run: |
+          bash scripts/build-dist.sh
+          git diff --exit-code dist/

@@ -1,0 +1,367 @@
+{
+  "caution": "A trial on record is not a treatment option. These are records of registered trials, not medical advice and not a judgement of any treatment.",
+  "credit": "Trial records from ClinicalTrials.gov (U.S. National Library of Medicine); conditions from MeSH; substances from GSRS (FDA/NCATS); U.S. regulatory metadata from Drugs@FDA, Orange Book, Purple Book, openFDA, and DailyMed SPL; UK authorisations from MHRA (Open Government Licence v3.0); preprint metadata from bioRxiv and medRxiv; put together by whatcameofit.",
+  "pair_evidence_notice": "Certainty ratings are computed by fixed rules based on GRADE from study design, analysed counts, agreement across studies, and unreported trials. They describe the evidence on record, never a clinical judgement.",
+  "preclinical_notice": "Animal and cell studies are separated from human clinical outcomes and do not establish outcomes in people.",
+  "preprints_notice": "Preprints from bioRxiv and medRxiv are preliminary manuscripts posted ahead of journal peer review and are excluded from PubMed paper counts.",
+  "recalls_caution": "FDA drug enforcement reports apply to specific lots, products, or recalling firms and do not mean the FDA withdrew marketing approval of the active substance.",
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Plain words about a treatment, a condition or both (\"tirzepatide for obesity\") to the subject they name, with its counts, its newest registered trials and its latest dated events. Answers titles, codes, dates, identifiers and addresses only, never copy: fetch a paper or an article from its source by its identifier. Records of registered trials, not medical advice and not a judgement of any treatment.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Plain words naming a treatment, a condition, or a treatment and a condition.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search",
+      "title": "Search registered research"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "More of a subject's registered trials, newest start first, 25 at a time, with optional status, phase, and posted-results filters over the newest 200 listed trials: number, title, state, phases, dates, whether results are posted, and addresses.",
+      "inputSchema": {
+        "properties": {
+          "has_results": {
+            "description": "When set, filter listed trials by whether ClinicalTrials.gov results are posted.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "The subject's id as search answered it: a pair's is '<treatment id>/<condition id>'.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "The subject's kind, as search answered it.",
+            "enum": [
+              "pair",
+              "treatment",
+              "condition"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the list, from 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "phase": {
+            "description": "Filter listed trials by ClinicalTrials.gov phase code (for example PHASE2, PHASE3, or PHASE4).",
+            "enum": [
+              "EARLY_PHASE1",
+              "PHASE1",
+              "PHASE2",
+              "PHASE3",
+              "PHASE4",
+              "NA"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "description": "Filter listed trials by ClinicalTrials.gov overallStatus code (for example COMPLETED, TERMINATED, WITHDRAWN, or ACTIVE_NOT_RECRUITING).",
+            "enum": [
+              "RECRUITING",
+              "ACTIVE_NOT_RECRUITING",
+              "COMPLETED",
+              "TERMINATED",
+              "WITHDRAWN",
+              "NOT_YET_RECRUITING",
+              "SUSPENDED",
+              "ENROLLING_BY_INVITATION",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "list_trials",
+      "title": "List a subject's trials"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "The papers linked to a subject's listed trials, 25 trials at a time: PubMed id, DOI, title, journal, date, link type, and retraction flag. No abstract.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "description": "The subject's id as search answered it: a pair's is '<treatment id>/<condition id>'.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "The subject's kind, as search answered it.",
+            "enum": [
+              "pair",
+              "treatment",
+              "condition"
+            ],
+            "type": "string"
+          },
+          "link_type": {
+            "description": "Filter by ClinicalTrials.gov paper link type: result, derived, or background.",
+            "enum": [
+              "result",
+              "derived",
+              "background"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the subject's trial list, from 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "retracted_only": {
+            "description": "When true, return only papers flagged as retracted.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "list_papers",
+      "title": "List papers of a subject's trials"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "A subject's dated events, newest first, with date and event-kind filters and pagination: a trial started or ended, results posted, a paper published, or a news headline (outlet, headline and address only).",
+      "inputSchema": {
+        "properties": {
+          "event_type": {
+            "description": "Filter by event kind: trial, paper, or news.",
+            "enum": [
+              "trial",
+              "paper",
+              "news"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "The subject's id as search answered it: a pair's is '<treatment id>/<condition id>'.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "The subject's kind, as search answered it.",
+            "enum": [
+              "pair",
+              "treatment",
+              "condition"
+            ],
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the dated event list, from 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "since": {
+            "description": "Return only events on or after this YYYY-MM-DD day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "list_news",
+      "title": "List a subject's latest events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "One trial across the full ClinicalTrials.gov catalogue by its NCT number (NCT and eight digits): title, state, verbatim stop reason when stated, phases, enrolment, dates, whether results are posted, linked paper metadata, and addresses.",
+      "inputSchema": {
+        "properties": {
+          "include_papers": {
+            "description": "Include up to 25 linked paper metadata records (default true when full catalogue is bound; no abstracts).",
+            "type": "boolean"
+          },
+          "nct_id": {
+            "description": "NCT followed by eight digits.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nct_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_trial",
+      "title": "One registered trial"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Treatments trialled for one MeSH condition, ordered by trial count descending, 25 at a time: treatment id, name, pair id, trial counts, development stage, highest phase, and page address.",
+      "inputSchema": {
+        "properties": {
+          "condition_id": {
+            "description": "MeSH DescriptorUI of the condition (for example D003924), as search answered it.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Where to start in the list, from 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "stage": {
+            "description": "Filter by development stage or highest phase code (for example PHASE3 or APPROVED).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "condition_id"
+        ],
+        "type": "object"
+      },
+      "name": "list_condition_treatments",
+      "title": "List treatments trialled for a condition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "U.S. FDA regulatory metadata for one treatment: small-molecule generic ANDAs, therapeutic equivalence codes and Orange Book exclusivity, or biologic Purple Book biosimilars and reference exclusivity, Boxed Warning flag with DailyMed link, and lot- or firm-scoped FDA drug enforcement recalls. No label prose and no EMA records.",
+      "inputSchema": {
+        "properties": {
+          "treatment_id": {
+            "description": "Treatment base_drug_uuid as search answered it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "treatment_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_treatment_regulatory",
+      "title": "FDA regulatory details and recalls for a treatment"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Metadata-only bioRxiv and medRxiv preprints linked to one treatment, kept separate from published PubMed papers, 25 at a time: DOI, server, title, posted date, version, status, and linked journal DOI or PubMed id. No abstracts and no author names.",
+      "inputSchema": {
+        "properties": {
+          "offset": {
+            "description": "Where to start in the list, from 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Filter by preprint status.",
+            "enum": [
+              "preprint_only",
+              "linked_journal_doi",
+              "withdrawn"
+            ],
+            "type": "string"
+          },
+          "treatment_id": {
+            "description": "Treatment base_drug_uuid as search answered it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "treatment_id"
+        ],
+        "type": "object"
+      },
+      "name": "list_treatment_preprints",
+      "title": "List bioRxiv and medRxiv preprints for a treatment"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Structured observed-outcome summary for one treatment-condition pair, separating human clinical rows from animal or cell rows: rule-based GRADE certainty, step-down reasons, dominant reported direction, study counts, analysed human counts, representative two-arm contrast with confidence interval where posted, and source NCT or PMID identifiers. No abstracts or prose.",
+      "inputSchema": {
+        "properties": {
+          "condition_id": {
+            "description": "MeSH DescriptorUI of the condition (for example D003924), as search answered it.",
+            "type": "string"
+          },
+          "treatment_id": {
+            "description": "Treatment base_drug_uuid as search answered it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "treatment_id",
+          "condition_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_pair_evidence",
+      "title": "Observed outcomes and certainty for a treatment and condition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Where the records come from, the day they were read, and the credit to give.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "get_sources",
+      "title": "Sources and credit"
+    }
+  ]
+}

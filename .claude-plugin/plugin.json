@@ -1,0 +1,21 @@
+{
+  "name": "whatcameofit",
+  "version": "1.0.0",
+  "description": "What came of it? clinical trial and evidence-record workflows: connects the keyless, read-only MCP server at https://api.whatcameofit.com/mcp and five Agent Skills for checking medical headlines, scoping biomedical evidence, mapping condition pipelines, tracking watchlist deltas, and auditing individual trials.",
+  "author": {
+    "name": "What came of it?",
+    "url": "https://whatcameofit.com"
+  },
+  "homepage": "https://whatcameofit.com/mcp",
+  "repository": "https://github.com/AbstractMeld/whatcameofit-skills",
+  "license": "MIT",
+  "keywords": [
+    "clinical-trials",
+    "pubmed",
+    "fda",
+    "preprints",
+    "evidence-synthesis",
+    "mcp",
+    "agent-skills"
+  ]
+}

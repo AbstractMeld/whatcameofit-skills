@@ -1,0 +1,14 @@
+{
+  "name": "whatcameofit-skills",
+  "owner": {
+    "name": "AbstractMeld",
+    "url": "https://whatcameofit.com"
+  },
+  "plugins": [
+    {
+      "name": "whatcameofit",
+      "source": "./",
+      "description": "Keyless read-only clinical trial records MCP server (https://api.whatcameofit.com/mcp) and five distilled evidence-checking skills."
+    }
+  ]
+}

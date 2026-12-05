@@ -1,0 +1,25 @@
+{
+  "subjects": [
+    {
+      "label": "Metformin",
+      "kind": "treatment",
+      "id": "metformin",
+      "events": [
+        {
+          "event_id": "trial:NCT01000001:started",
+          "kind": "trial",
+          "date": "2025-11-10",
+          "event": "started",
+          "nct_id": "NCT01000001",
+          "title": "Metformin glycaemic outcomes study"
+        }
+      ]
+    },
+    {
+      "label": "Type 2 Diabetes",
+      "kind": "condition",
+      "id": "D003924",
+      "events": []
+    }
+  ]
+}

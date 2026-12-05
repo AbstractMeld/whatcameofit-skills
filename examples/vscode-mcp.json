@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "whatcameofit": {
+      "type": "http",
+      "url": "https://api.whatcameofit.com/mcp"
+    }
+  }
+}

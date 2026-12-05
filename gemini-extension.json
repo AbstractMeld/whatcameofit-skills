@@ -1,0 +1,10 @@
+{
+  "name": "whatcameofit",
+  "version": "1.0.0",
+  "description": "Keyless read-only clinical trial records, linked PubMed papers, FDA regulatory and recall metadata, bioRxiv/medRxiv preprint metadata, and observed-outcome summaries from https://api.whatcameofit.com/mcp.",
+  "mcpServers": {
+    "whatcameofit": {
+      "httpUrl": "https://api.whatcameofit.com/mcp"
+    }
+  }
+}

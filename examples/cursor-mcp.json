@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "whatcameofit": {
+      "url": "https://api.whatcameofit.com/mcp"
+    }
+  }
+}

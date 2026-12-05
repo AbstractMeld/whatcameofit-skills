@@ -1,0 +1,74 @@
+{
+  "subjects": [
+    {
+      "label": "Metformin",
+      "kind": "treatment",
+      "id": "metformin",
+      "events": [
+        {
+          "event_id": "trial:NCT01000001:started",
+          "kind": "trial",
+          "date": "2025-11-10",
+          "event": "started",
+          "nct_id": "NCT01000001",
+          "title": "Metformin glycaemic outcomes study"
+        },
+        {
+          "event_id": "trial:NCT02000002:results_posted",
+          "kind": "trial",
+          "date": "2026-02-14",
+          "event": "results_posted",
+          "nct_id": "NCT02000002",
+          "title": "Phase 3 metformin versus comparator in type 2 diabetes"
+        },
+        {
+          "event_id": "paper:39000001:published",
+          "kind": "paper",
+          "date": "2026-03-01",
+          "event": "published",
+          "pmid": "39000001",
+          "journal": "Diabetes Care",
+          "is_retracted": false,
+          "title": "Five-year follow-up of metformin monotherapy"
+        },
+        {
+          "event_id": "news:9901",
+          "kind": "news",
+          "date": "2026-03-03",
+          "outletName": "Medical Press Wire",
+          "url": "https://example.org/metformin-follow-up",
+          "title": "Researchers report five-year diabetes registry figures"
+        },
+        {
+          "event_id": "trial:NCT00009999:ended",
+          "kind": "trial",
+          "date": "2025-12-20",
+          "event": "ended",
+          "nct_id": "NCT00009999",
+          "title": "Older pre-window study"
+        }
+      ]
+    },
+    {
+      "label": "Type 2 Diabetes",
+      "kind": "condition",
+      "id": "D003924",
+      "events": [
+        {
+          "event_id": "trial:NCT02000002:results_posted",
+          "kind": "trial",
+          "date": "2026-02-14",
+          "event": "results_posted",
+          "nct_id": "NCT02000002",
+          "title": "Phase 3 metformin versus comparator in type 2 diabetes"
+        }
+      ]
+    },
+    {
+      "label": "Berberine",
+      "kind": "treatment",
+      "id": "berberine",
+      "events": []
+    }
+  ]
+}

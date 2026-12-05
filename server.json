@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.whatcameofit/whatcameofit",
+  "title": "What came of it?",
+  "description": "Read-only clinical trial records, posted results, rule-based GRADE certainty summaries, linked PubMed paper metadata, FDA regulatory & recall metadata, bioRxiv/medRxiv preprint metadata, and dated events. Keyless and stateless.",
+  "version": "1.0.0",
+  "websiteUrl": "https://whatcameofit.com/mcp",
+  "repository": {
+    "url": "https://github.com/AbstractMeld/whatcameofit-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.whatcameofit.com/mcp"
+    }
+  ]
+}

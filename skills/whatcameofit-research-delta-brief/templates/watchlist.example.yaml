@@ -1,0 +1,15 @@
+# Example watchlist for whatcameofit-research-delta-brief
+# Resolve canonical IDs once via MCP `search(query)` so recurring runs are deterministic.
+window:
+  since: "2026-01-01"
+
+subjects:
+  - label: "Semaglutide"
+    kind: treatment
+    id: "semaglutide"
+  - label: "Type 2 Diabetes"
+    kind: condition
+    id: "D003924"
+  - label: "Metformin"
+    kind: treatment
+    id: "metformin"
