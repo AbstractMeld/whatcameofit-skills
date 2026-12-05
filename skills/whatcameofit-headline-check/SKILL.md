@@ -33,7 +33,7 @@ Trace a health headline, press release, or claim ("did X treat Y?") back to the 
 1. **Lock the claim:** Extract the named substance, condition, study stage, and any NCT, PMID, or DOI cited in the headline.
 2. **Resolve primary records:**
    - If an NCT identifier is cited, call `get_trial(nct_id, include_papers=true)`.
-   - Call `search(query)` for the treatment and condition pair (and treatment alone if no pair exists).
+   - Call `search(query)` for the treatment and condition pair (and treatment alone if no pair exists). Verify `subject.name` actually matches the asked entity (try canonical generic/INN names such as `sirolimus` for `rapamycin`); if `search` returns an unrelated nearest match, state that the asked entity has no record here rather than answering about the unrelated subject.
    - If several subjects match, list every candidate and state the uncertainty clearly.
 3. **Check evidence layers separately:**
    - Call `get_pair_evidence(treatment_id, condition_id)` when a pair resolves; report `human_clinical` rows separately from `preclinical` rows.

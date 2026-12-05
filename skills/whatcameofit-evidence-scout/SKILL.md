@@ -30,7 +30,7 @@ Map the parallel state of registered clinical trials, peer-reviewed PubMed publi
 
 ## Workflow
 
-1. **Resolve subject:** Call `search(query)` and record `subject.kind`, `subject.id`, `counts`, `development_stage`, `highest_phase`, and `highest_evidence_rung`.
+1. **Resolve subject:** Call `search(query)` and verify `subject.name` matches the asked entity (retrying with canonical generic/INN names such as `sirolimus` for `rapamycin`, and reporting zero catalogue match if `search` falls back to an unrelated subject). Record `subject.kind`, `subject.id`, `counts`, `development_stage`, `highest_phase`, and `highest_evidence_rung`.
 2. **Pull observed outcomes (pairs):** Call `get_pair_evidence(treatment_id, condition_id)`. Keep `human_clinical` rows strictly separate from `preclinical` rows; preserve `certainty`, `certainty_start`, `certainty_step_downs`, and `representative_study_id` verbatim without recomputing.
 3. **Audit trial-to-paper cross-link gaps:**
    - Call `list_trials(kind, id, status="COMPLETED", has_results=false)` and `list_papers(kind, id, link_type="result")`.

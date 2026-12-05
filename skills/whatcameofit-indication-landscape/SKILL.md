@@ -27,7 +27,7 @@ Build a deterministic clinical-trial landscape for any MeSH disease or condition
 
 ## Workflow
 
-1. **Resolve condition:** Call `search(query)` to obtain the canonical MeSH `DescriptorUI` (`kind: "condition"`).
+1. **Resolve condition:** Call `search(query)` to obtain the canonical MeSH `DescriptorUI` (`kind: "condition"`), verifying `subject.name` matches the asked condition and reporting zero catalogue match if `search` falls back to an unrelated nearest subject.
 2. **Enumerate treatments:**
    - Call `list_condition_treatments(condition_id, offset=0)` (and paginate or slice with `stage="APPROVED"`, `stage="PHASE3"`, `stage="PHASE2"` as needed).
    - Keep `development_stage`, `highest_phase`, `trials`, `completed`, and `with_posted_results` verbatim.

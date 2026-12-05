@@ -45,13 +45,17 @@ def _validate_iso_date(value: str | None) -> str | None:
 
 
 def _extract_events(payload: Any) -> tuple[list[str], list[tuple[str, dict[str, Any]]]]:
-    """Accepts either:
-    1. {"subjects": [{"label": "...", "events": [...]}]}
-    2. {"subject": {"name": "..."}, "events": [...]} (direct MCP list_news payload)
-    3. [{"event_id": ..., ...}, ...] (bare list of events)
+    """Accepts:
+    1. {"data": ...} (REST /v1/ envelope, unwrapped recursively)
+    2. {"subjects": [{"label": "...", "events"|"latest": [...]}]}
+    3. {"subject": {"name": "..."}, "latest"|"events": [...]} (direct MCP list_news payload)
+    4. [{"event_id": ..., ...}, ...] (bare list of events)
     """
     subject_labels: list[str] = []
     rows: list[tuple[str, dict[str, Any]]] = []
+
+    if isinstance(payload, dict) and isinstance(payload.get("data"), (dict, list)):
+        return _extract_events(payload["data"])
 
     if isinstance(payload, list):
         label = "watchlist"
@@ -76,25 +80,27 @@ def _extract_events(payload: Any) -> tuple[list[str], list[tuple[str, dict[str, 
                 or "unnamed"
             )
             subject_labels.append(label)
-            for ev in entry.get("events") or []:
+            items = entry.get("latest") if isinstance(entry.get("latest"), list) else entry.get("events")
+            for ev in items or []:
                 if isinstance(ev, dict):
                     rows.append((label, ev))
         return subject_labels, rows
 
-    if "events" in payload and isinstance(payload["events"], list):
+    items = payload.get("latest") if isinstance(payload.get("latest"), list) else payload.get("events")
+    if isinstance(items, list):
         subj = payload.get("subject")
         if isinstance(subj, dict):
             label = str(subj.get("name") or subj.get("id") or "subject")
         else:
             label = str(payload.get("label") or "subject")
         subject_labels.append(label)
-        for ev in payload["events"]:
+        for ev in items:
             if isinstance(ev, dict):
                 rows.append((label, ev))
         return subject_labels, rows
 
     raise ValueError(
-        "Unrecognized snapshot structure: expected 'subjects', 'events', or a list"
+        "Unrecognized snapshot structure: expected 'subjects', 'latest', 'events', or a list"
     )
 
 

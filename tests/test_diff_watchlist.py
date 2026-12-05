@@ -70,6 +70,58 @@ class DiffWatchlistTest(unittest.TestCase):
         self.assertNotIn("NCT00009999", md)
         self.assertNotIn("NCT01000001", md)
 
+    def test_accepts_live_mcp_latest_and_rest_data_envelope(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            prev_path = Path(tmp) / "prev.json"
+            curr_path = Path(tmp) / "curr.json"
+            prev_path.write_text(
+                json.dumps({"subject": {"name": "Semaglutide"}, "latest": []}),
+                encoding="utf-8",
+            )
+            curr_path.write_text(
+                json.dumps(
+                    {
+                        "data": {
+                            "subject": {"name": "Semaglutide"},
+                            "latest": [
+                                {
+                                    "event_id": "news:2026-06-01:1",
+                                    "kind": "news",
+                                    "date": "2026-06-01",
+                                    "title": "Sample Semaglutide coverage",
+                                    "outletName": "Example Press",
+                                    "url": "https://example.org/story",
+                                }
+                            ],
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPT),
+                    "--previous",
+                    str(prev_path),
+                    "--current",
+                    str(curr_path),
+                    "--since",
+                    "2026-01-01",
+                    "--format",
+                    "json",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            data = json.loads(proc.stdout)
+            self.assertEqual(data["total_new"], 1)
+            self.assertEqual(data["counts"]["news"], 1)
+            self.assertEqual(data["subjects_checked"], ["Semaglutide"])
+
 
 if __name__ == "__main__":
     unittest.main()
