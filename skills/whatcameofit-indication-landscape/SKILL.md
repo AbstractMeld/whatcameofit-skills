@@ -1,6 +1,6 @@
 ---
 name: whatcameofit-indication-landscape
-description: Map the clinical-development landscape for a MeSH condition using What came of it? (https://api.whatcameofit.com/mcp): enumerate trialled treatments by development stage and trial count, separate WITHDRAWN trials, inspect phase and status splits, and surface upcoming primary completion dates.
+description: "Map the clinical-development landscape for a MeSH condition using What came of it? (https://api.whatcameofit.com/mcp): enumerate trialled treatments by development stage and trial count, separate WITHDRAWN trials, inspect phase and status splits, and surface upcoming primary completion dates."
 license: MIT
 compatibility: Needs network access to api.whatcameofit.com. Uses the keyless remote MCP server at https://api.whatcameofit.com/mcp (preferred) with keyless REST fallback at https://api.whatcameofit.com/v1.
 metadata:

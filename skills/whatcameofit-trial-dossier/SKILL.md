@@ -1,6 +1,6 @@
 ---
 name: whatcameofit-trial-dossier
-description: Build a single-trial verification dossier for any ClinicalTrials.gov NCT identifier using What came of it? (https://api.whatcameofit.com/mcp): full-catalogue trial metadata, verbatim whyStopped, ACTUAL vs ESTIMATED date separation, linked PubMed paper metadata, parent pair context, and a structured misread checklist.
+description: "Build a single-trial verification dossier for any ClinicalTrials.gov NCT identifier using What came of it? (https://api.whatcameofit.com/mcp): full-catalogue trial metadata, verbatim whyStopped, ACTUAL vs ESTIMATED date separation, linked PubMed paper metadata, parent pair context, and a structured misread checklist."
 license: MIT
 compatibility: Needs network access to api.whatcameofit.com. Uses the keyless remote MCP server at https://api.whatcameofit.com/mcp (preferred) with keyless REST fallback at https://api.whatcameofit.com/v1.
 metadata:
