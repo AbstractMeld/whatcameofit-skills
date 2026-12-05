@@ -17,7 +17,7 @@ Endpoint: `https://api.whatcameofit.com/mcp` (Streamable HTTP, stateless, no API
   ```bash
   npx skills add AbstractMeld/whatcameofit-skills
   ```
-- **Claude.ai / Claude Desktop:** Upload `dist/whatcameofit-headline-check.skill` (or any bundle in `dist/`).
+- **Claude.ai / Claude Desktop:** Upload `dist/check-headline.skill` (or any bundle in `dist/`).
 
 ## 3. REST fallback (when MCP is unavailable)
 

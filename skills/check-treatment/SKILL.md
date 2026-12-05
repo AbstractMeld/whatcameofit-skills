@@ -1,5 +1,5 @@
 ---
-name: whatcameofit-evidence-scout
+name: check-treatment
 description: Produce a dual-corpus biomedical launchpad briefing combining registered clinical trials, rule-based GRADE certainty summaries, linked PubMed papers (result vs derived and retractions), unreviewed bioRxiv/medRxiv preprints, FDA regulatory metadata, and dated events via What came of it? (https://api.whatcameofit.com/mcp).
 license: MIT
 compatibility: Needs network access to api.whatcameofit.com. Uses the keyless remote MCP server at https://api.whatcameofit.com/mcp (preferred) with keyless REST fallback at https://api.whatcameofit.com/v1.

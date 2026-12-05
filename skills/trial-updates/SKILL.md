@@ -1,5 +1,5 @@
 ---
-name: whatcameofit-research-delta-brief
+name: trial-updates
 description: Produce a dated "What Actually Changed" delta digest across a watchlist of treatments, conditions, or pairs since YYYY-MM-DD using What came of it? (https://api.whatcameofit.com/mcp), separating trial milestones, paper publications, and matched news headlines. Includes a zero-dependency Python watchlist diff script.
 license: MIT
 compatibility: Needs network access to api.whatcameofit.com (MCP preferred at https://api.whatcameofit.com/mcp; REST fallback at https://api.whatcameofit.com/v1). Optional Python 3.10+ stdlib for scripts/diff_watchlist.py.

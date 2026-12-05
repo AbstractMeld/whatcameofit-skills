@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = (
     ROOT
     / "skills"
-    / "whatcameofit-research-delta-brief"
+    / "trial-updates"
     / "scripts"
     / "diff_watchlist.py"
 )

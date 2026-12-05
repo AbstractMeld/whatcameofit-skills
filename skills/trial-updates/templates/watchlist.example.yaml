@@ -1,4 +1,4 @@
-# Example watchlist for whatcameofit-research-delta-brief
+# Example watchlist for trial-updates
 # Resolve canonical IDs once via MCP `search(query)` so recurring runs are deterministic.
 window:
   since: "2026-01-01"

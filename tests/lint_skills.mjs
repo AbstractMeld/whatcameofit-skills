@@ -29,11 +29,11 @@ const FORBIDDEN_WORDS =
   /\b(success\w*|fail\w*|positive|negative|promising|effective\w*|ineffective\w*|work(?:s|ed)|prove[nsd]?|breakthrough\w*|cure[sd]?|met|missed|significan\w*|dead|abandon\w*|late|overdue|missing|recruit\w*|enrol+ing|enrol+ now|join|eligib\w*|options?|available|participat\w*|take part|taking part|contact\w*|sign up|should|recommend\w*|advice|advis\w*)\b/i;
 
 const EXPECTED_SKILLS = [
-  "whatcameofit-headline-check",
-  "whatcameofit-evidence-scout",
-  "whatcameofit-indication-landscape",
-  "whatcameofit-research-delta-brief",
-  "whatcameofit-trial-dossier",
+  "check-headline",
+  "check-treatment",
+  "condition-trials",
+  "trial-updates",
+  "check-trial",
 ];
 
 const errors = [];

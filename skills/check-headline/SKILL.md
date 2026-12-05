@@ -1,5 +1,5 @@
 ---
-name: whatcameofit-headline-check
+name: check-headline
 description: Trace a health headline, press release, or social claim to registered clinical trials, posted results, linked papers, FDA regulatory and recall metadata, and unreviewed preprints using What came of it? (https://api.whatcameofit.com/mcp). Reports exact NCT, PMID, DOI, and snapshot dates without verdicts or clinical guidance.
 license: MIT
 compatibility: Needs network access to api.whatcameofit.com. Uses the keyless remote MCP server at https://api.whatcameofit.com/mcp (preferred) with keyless REST fallback at https://api.whatcameofit.com/v1.
